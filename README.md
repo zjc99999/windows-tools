@@ -8,6 +8,10 @@
 windows-tools/
 ├── README.md                         本文件（总览与索引）
 ├── .gitignore                        忽略规则
+├── bat-encoding-converter/           BAT 编码转换器（GBK ↔ UTF-8）
+│   ├── README.md                     工具说明、编码原则与排障
+│   ├── BatEncodingConverter.bat      双击启动器（纯 ASCII 内容）
+│   └── BatEncodingConverter.ps1      主程序（UTF-8 with BOM）
 └── llamacpp-onekey-start/            llama.cpp 一键启动工具
     ├── README.md                     工具简介与快速开始
     └── OneKeyTool/                   可直接拷贝的工具文件夹
@@ -25,6 +29,7 @@ windows-tools/
 
 | 工具 | 目录 | 说明 | 适用场景 |
 |---|---|---|---|
+| BAT 编码转换器 | [`bat-encoding-converter/`](bat-encoding-converter/) | 拖放 bat/cmd，在 GBK/936 与 UTF-8 无 BOM 间双向转换；自动识别编码、备份、检测 `chcp` 冲突 | 中文 bat 乱码 / 系统代码页在 936 与 65001 间切换后批量修复脚本编码 |
 | llama.cpp 一键启动工具 | [`llamacpp-onekey-start/`](llamacpp-onekey-start/) | 自动扫描 GGUF 模型、按架构生成最优预设、单进程路由模式启动 llama-server | 本地部署 llama.cpp / OpenAI 兼容 API / 多模型按需切换 |
 
 ## 设计原则
